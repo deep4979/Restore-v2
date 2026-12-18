@@ -1,11 +1,10 @@
-import { useState,useEffect } from 'react'
-import type { Product } from '../models/Product'
+import { useState } from 'react'
 import Catalog from '../../features/catalog/Catalog'
 import {Box, Container, createTheme, CssBaseline, ThemeProvider} from '@mui/material'
 import NavBar from './NavBar'
+import { Outlet } from 'react-router-dom'
 function App() {
  
-  const [products, setProducts] = useState<Product[]>([])
   const [darkMode, setDarkMode] = useState(false)
   const palleteType = darkMode ? 'dark' : 'light'
  const theme = createTheme({
@@ -21,12 +20,7 @@ palette : {
     setDarkMode(!darkMode)
   }
  
-  useEffect(() => {
-    fetch('http://localhost:5140/api/products')
-      .then((response) => response.json())
-      .then((data) => setProducts(data))
-      .catch((error) => console.error('Error fetching products:', error))
-  }, [])
+
 
   return (
     <>
@@ -44,7 +38,7 @@ palette : {
       <Container maxWidth="xl" sx={{mt: 14}}>
       
     
-    <Catalog products={products} />
+    <Outlet />
     </Container>
      </Box>
     
