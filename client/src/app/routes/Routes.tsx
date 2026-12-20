@@ -1,10 +1,10 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "../../layout/App";
-import Catalog from "../../../features/catalog/Catalog";
-import HomePage from "../../../features/home/HomePage";
-import ProductDetail from "../../../features/catalog/ProductDetail";
-import AboutPage from "../../../features/about/AboutPage";
-import ContactPage from "../../../features/contact/ContactPage";
+import App from "../layout/App";
+import Catalog from "../../features/catalog/Catalog";
+import HomePage from "../../features/home/HomePage";
+import ProductDetail from "../../features/catalog/ProductDetail";
+import AboutPage from "../../features/about/AboutPage";
+import ContactPage from "../../features/contact/ContactPage";
 
 export const router = createBrowserRouter([
 {

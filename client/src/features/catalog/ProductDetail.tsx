@@ -14,34 +14,38 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useFetchProductDetailsQuery } from "./catalogApi";
 
 export default function ProductDetail() {
   const { id } = useParams();
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
+  const {data:product,isLoading} = useFetchProductDetailsQuery(id ? +id : 0);
+  
+  // const [product, setProduct] = useState<Product | null>(null);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetch(`http://localhost:5140/api/products/${id}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch product");
-        }
-        return response.json();
-      })
-      .then((data) => setProduct(data))
-      .catch((error) => console.error("Error fetching product:", error))
-      .finally(() => setLoading(false));
-  }, [id]);
+  // useEffect(() => {
+  //   fetch(`http://localhost:5140/api/products/${id}`)
+  //     .then((response) => {
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch product");
+  //       }
+  //       return response.json();
+  //     })
+  //     .then((data) => setProduct(data))
+  //     .catch((error) => console.error("Error fetching product:", error))
+  //     .finally(() => setLoading(false));
+  // }, [id]);
 
-  if (loading) {
-    return <Typography>Loading product...</Typography>;
-  }
+  // if (isLoading) {
+  //   return <Typography>Loading product...</Typography>;
+  // }
 
-  if (!product) {
-    return <Typography>Product not found</Typography>;
-  }
+  // if (!product) {
+  //   return <Typography>Product not found</Typography>;
+  // }
 
+  if(!product || isLoading) return <div>Loading product...</div>
   const productDetails = [
     { label: "Name", value: product.name },
     { label: "Description", value: product.description },

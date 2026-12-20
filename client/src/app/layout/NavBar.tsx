@@ -3,6 +3,7 @@ import {
   Badge,
   Box,
   IconButton,
+  LinearProgress,
   List,
   ListItem,
   Toolbar,
@@ -10,6 +11,8 @@ import {
 } from "@mui/material";
 import { DarkMode, LightMode, ShoppingCart } from "@mui/icons-material";
 import { Link, NavLink } from "react-router-dom";
+import { useAppSelector,useAppDispatch } from "../store/store";
+import { setDarkMode } from "./uiSlice";
 
 const midLinks = [
   { title: "catalog", path: "/catalog" },
@@ -34,11 +37,10 @@ const navStyles = {
   },
 };
 
-type Props = {
-  darkMode: boolean;
-  toggleDarkMode: () => void;
-};
-export default function NavBar({ darkMode, toggleDarkMode }: Props) {
+
+export default function NavBar() {
+  const { loading: isLoading, darkMode } = useAppSelector(state => state.ui);
+  const dispatch = useAppDispatch();
   return (
     <AppBar position="fixed">
       <Toolbar
@@ -52,7 +54,7 @@ export default function NavBar({ darkMode, toggleDarkMode }: Props) {
           <Typography component={NavLink} sx={navStyles} to="/" variant="h6">
             RE-STORE
           </Typography>
-          <IconButton onClick={toggleDarkMode}>
+          <IconButton onClick={() => dispatch(setDarkMode())} sx={{ ml: 1 }}>
             {darkMode ? <DarkMode /> : <LightMode sx={{ color: "yellow" }} />}
           </IconButton>
         </Box>
@@ -86,6 +88,12 @@ export default function NavBar({ darkMode, toggleDarkMode }: Props) {
           </List>
         </Box>
       </Toolbar>
+{isLoading && (
+  <Box sx={{ width: '100%'}}>
+    <LinearProgress color="secondary" />
+  </Box>
+)}
+
     </AppBar>
   );
 }
