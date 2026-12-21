@@ -19,7 +19,7 @@ import { useFetchProductDetailsQuery } from "./catalogApi";
 export default function ProductDetail() {
   const { id } = useParams();
 
-  const {data:product,isLoading} = useFetchProductDetailsQuery(id ? +id : 0);
+  const {data:product,isLoading,isError} = useFetchProductDetailsQuery(id ? +id : 0);
   
   // const [product, setProduct] = useState<Product | null>(null);
   // const [loading, setLoading] = useState(true);
@@ -45,7 +45,9 @@ export default function ProductDetail() {
   //   return <Typography>Product not found</Typography>;
   // }
 
-  if(!product || isLoading) return <div>Loading product...</div>
+  if(isLoading) return <div>Loading product...</div>
+  if(isError) return <div>Unable to load this product. Check that the API is running and try again.</div>
+  if(!product) return <div>Product not found.</div>
   const productDetails = [
     { label: "Name", value: product.name },
     { label: "Description", value: product.description },

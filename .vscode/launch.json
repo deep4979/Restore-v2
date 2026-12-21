@@ -1,0 +1,42 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: Launch Startup Project",
+            "type": "dotnet",
+            "request": "launch",
+            "__csdevkitLaunchStartupProject": true
+        },
+        {
+            "name": "C#: API [Default Configuration]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "D:\\Clean Architecture\\Restore\\API\\API.csproj"
+        },
+        {
+            "name": "C#: API [http]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "D:\\Clean Architecture\\Restore\\API\\API.csproj",
+            "launchProfileName": "http",
+            "launchConfigurationId": "http"
+        },
+        {
+            "name": "C#: API [https]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "D:\\Clean Architecture\\Restore\\API\\API.csproj",
+            "launchProfileName": "https",
+            "launchConfigurationId": "https"
+        },
+        {
+            "name": "C#: Debug Active File",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${file}"
+        }
+    ]
+}
